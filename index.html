@@ -236,10 +236,12 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 0.88re
     <div class="block">
       <h3>Results</h3>
       <div class="results">
-        <div><span class="n">7 / 7</span><span class="d">Past alerts diagnosed correctly in a replay test with the chosen model</span></div>
-        <div><span class="n">83 s</span><span class="d">Median analysis time in the same replay</span></div>
-        <div><span class="n">3 / 8 at best</span><span class="d">The faster, cheaper model on the same replay, which is why it was not used</span></div>
+        <div><span class="n">60 / 60</span><span class="d">Error-spike alerts the bot picked up and analyzed on its own</span></div>
+        <div><span class="n">4 s</span><span class="d">Median time from alert to the bot starting work; 78% ended with a posted analysis</span></div>
+        <div><span class="n">67% vs 2.3%</span><span class="d">Alert threads where a person responded, against another error-alert channel before the bot</span></div>
+        <div><span class="n">7 / 7</span><span class="d">Past alerts diagnosed correctly in a replay test with the chosen model, 83 s median</span></div>
       </div>
+      <p>One example: for an error spike on the mask-generation API, the bot pointed to a problem in the backend Vision API, and the owner opened a fix pull request right away.</p>
     </div>
   </section>
 
