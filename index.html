@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyoseok Seo Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+/* Layout: one reading column; each case is a ruled chapter with a pipeline strip, then decisions and measured results. */
+:root {
+  --bg: #f5f7f9; --surface: #ffffff; --fg: #17212b; --muted: #55636f;
+  --line: #d5dce2; --accent: #0d5f73; --accent-soft: #e2eef1; --num: #8a3b12;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10171d; --surface: #18222a; --fg: #e6ecf0; --muted: #9aa8b3;
+  --line: #2c3a45; --accent: #6fc3d6; --accent-soft: #1c323a; --num: #f0a877; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10171d; --surface: #18222a; --fg: #e6ecf0; --muted: #9aa8b3;
+  --line: #2c3a45; --accent: #6fc3d6; --accent-soft: #1c323a; --num: #f0a877; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 72px; }
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2.25rem; font-weight: 600; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.label { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: flex; flex-direction: column; gap: 14px; }
+header .lede { font-size: 1.1rem; max-width: 62ch; }
+header .meta { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 20px; }
+nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+nav li { border-bottom: 1px solid var(--line); }
+nav a { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; text-decoration: none; color: var(--fg); }
+nav a span:first-child { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); min-width: 5.5rem; }
+nav a:hover span:last-child { color: var(--accent); }
+section.case { display: flex; flex-direction: column; gap: 24px; border-top: 2px solid var(--fg); padding-top: 20px; }
+.case-head { display: flex; flex-direction: column; gap: 8px; }
+.case-head .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.block { display: flex; flex-direction: column; gap: 10px; }
+.block p, .block li { max-width: 66ch; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.flow li { counter-increment: step; flex: 1 1 150px; min-width: 0; background: var(--surface); border: 1px solid var(--line); padding: 10px 12px; font-size: 0.9rem; line-height: 1.35; }
+.flow li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--accent); margin-bottom: 4px; }
+.flow li b { display: block; font-weight: 600; }
+.flow li span { color: var(--muted); }
+ul.points { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 8px; }
+ul.points b { font-weight: 600; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.results div { min-width: 0; padding: 14px 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 4px; }
+.results .n { font-family: var(--mono); font-weight: 500; font-size: 1.25rem; color: var(--num); font-variant-numeric: tabular-nums; }
+.results .d { font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
+.stack { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); background: var(--accent-soft); padding: 8px 12px; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 0.88rem; color: var(--muted); }
+@media (max-width: 480px) { h1 { font-size: 1.8rem; } h2 { font-size: 1.35rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="label">Portfolio · selected work 2025 – 2026</p>
+    <h1>Hyoseok Seo</h1>
+    <p class="lede">Software engineer building production AI systems. Three cases: a generative flow that produces editable design templates, an in-house platform that replaced a paid SaaS, and an operations agent.</p>
+    <p class="meta"><span>Software Engineer, SNOW</span><span>Seoul</span><a href="https://github.com/Hyodori04">github.com/Hyodori04</a></p>
+  </header>
+
+  <nav aria-label="Cases">
+    <ol>
+      <li><a href="#template"><span>Case 1</span><span>Template auto-generation flow, with a font recognition model</span></a></li>
+      <li><a href="#marketing"><span>Case 2</span><span>In-house marketing automation that replaced a paid SaaS</span></a></li>
+      <li><a href="#error-agent"><span>Case 3</span><span>Error-analysis agent for production alerts</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="case" id="template">
+    <div class="case-head">
+      <p class="label">Case 1 · generative AI in production</p>
+      <h2>Template auto-generation flow, with a font recognition model</h2>
+      <p class="when">2025.11 – present · team of four on the generation backend · font model developer</p>
+    </div>
+
+    <div class="block">
+      <h3>Problem</h3>
+      <p>Templates for a design-template editor were made by hand. Designers produced about 14 templates every two weeks, at several hours per template. An image model can draw a new design in seconds, but it returns a flat picture, and a template has to be editable: separate text, background, and image layers.</p>
+    </div>
+
+    <div class="block">
+      <h3>The flow</h3>
+      <p>A multi-stage flow that takes a prompt and up to five reference designs and returns an editable template. Each generative stage has an evaluator that scores the output and sends it back for another attempt.</p>
+      <ol class="flow">
+        <li><b>References and prompt</b><span>Up to 5 reference images, requirements, canvas ratio</span></li>
+        <li><b>Blueprint</b><span>An image model draws a new design; an LLM scores it and refines until 7/10, at most 5 rounds</span></li>
+        <li><b>Find text</b><span>A vision model returns text boxes</span></li>
+        <li><b>Remove text</b><span>An image-edit model erases text; an evaluator scores 5 axes over up to 5 attempts</span></li>
+        <li><b>Split layers</b><span>Object detection and a layer-decomposition model separate objects and background</span></li>
+        <li><b>Match fonts</b><span>The font model picks a real font, weight, and spacing per text box</span></li>
+        <li><b>Text style</b><span>Up to 5 candidates are assembled and rendered; the best is kept</span></li>
+        <li><b>Review and release</b><span>Designers mark pass or fail, rate, and move templates to release</span></li>
+      </ol>
+      <p class="stack">Python · custom orchestration · LLM, image, and vision models behind one internal gateway · GPU model services · Next.js review tool</p>
+    </div>
+
+    <div class="block">
+      <h3>My part</h3>
+      <ul class="points">
+        <li><b>Decomposition.</b> Object detection with a retry on count checks, the layer-decomposition client and its wiring into the pipeline, and the rules that merge overlapping boxes.</li>
+        <li><b>Text-removal evaluator loop.</b> Removal is scored and retried, and the best-scoring attempt is kept.</li>
+        <li><b>Template assembly and rendering.</b> Turning the stage outputs into the editor's template format and rendering it through the product's render service.</li>
+        <li><b>Font model.</b> Training data, model, evaluation, and its integration into the flow (below).</li>
+        <li><b>Release tool.</b> The page designers use to move generated templates from pending to in progress to beta.</li>
+      </ul>
+      <p>Blueprint generation, the pipeline orchestrator, the layer-decomposition model itself, and the text-box service were built by teammates.</p>
+    </div>
+
+    <div class="block">
+      <h3>The font model</h3>
+      <p>Text drawn by an image model is not set in any real font, so "which font is this" has no correct answer. I redefined the task as "which real font is closest in shape", so the text can be re-rendered as an editable layer that looks the same.</p>
+      <ul class="points">
+        <li><b>Model.</b> A vision transformer (DINOv2) fine-tuned with LoRA, with separate heads for family, weight, italic, size, letter spacing, and stroke. 91 classes map to 192 font files.</li>
+        <li><b>Data.</b> Trained on synthetic renders of the real font files, and evaluated on separate sets of crops from templates and AI-generated images.</li>
+        <li><b>Honest classes.</b> Some fonts differ only on certain glyphs. When the input text lacks those glyphs, the model answers with one representative instead of guessing between them.</li>
+        <li><b>Group voting.</b> Text boxes on one canvas that look alike are grouped by embedding similarity and decided together.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>Design decisions</h3>
+      <ul class="points">
+        <li><b>Bounded evaluator loops.</b> Every generative stage is scored and retried a fixed number of times, so quality is checked inside the flow and cost stays capped.</li>
+        <li><b>Under-merge rather than over-split.</b> Layers that are split too finely are often broken or hallucinated, so the decomposition errs toward fewer layers.</li>
+        <li><b>Render, then choose.</b> Text-style candidates are rendered and compared as images, and the one the font model is most confident about on the largest text box wins.</li>
+        <li><b>Designers decide what ships.</b> Generated templates go through pass/fail review and a staged release, not straight to users.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>Results</h3>
+      <div class="results">
+        <div><span class="n">1,598</span><span class="d">Generated templates deployed to beta, with 417 more queued as release candidates (2026.12)</span></div>
+        <div><span class="n">1,006 in 30 days</span><span class="d">Templates deployed to beta in the latest 30 days, about 33× the manual pace. From April to October the monthly figure was 65 to 127</span></div>
+        <div><span class="n">14 per 2 weeks</span><span class="d">Templates designers produced by hand before the flow. At that rate, 1,598 templates is about 4.4 years of output</span></div>
+        <div><span class="n">Hours → minutes</span><span class="d">Per template: several hours by hand, tens of seconds to a few minutes generated</span></div>
+        <div><span class="n">72.9% → 90.5%</span><span class="d">Exact font-file accuracy on the template evaluation set</span></div>
+        <div><span class="n">37.8% → 79.5%</span><span class="d">Font family accuracy on small text</span></div>
+        <div><span class="n">82–85% vs 13–24%</span><span class="d">Family accuracy on 300 AI-drawn crops: this model vs general vision LLMs</span></div>
+      </div>
+      <p>The same decomposition and font stages are reused by an AI product detail-page service, where I develop the backend.</p>
+    </div>
+  </section>
+
+  <section class="case" id="marketing">
+    <div class="case-head">
+      <p class="label">Case 2 · replacing a vendor with in-house automation</p>
+      <h2>In-house marketing automation that replaced a paid SaaS</h2>
+      <p class="when">2025.07 – 2026.10 · 139 of about 185 commits</p>
+    </div>
+
+    <div class="block">
+      <h3>Problem</h3>
+      <p>The marketing team paid about KRW 30M a year for a marketing analytics SaaS (Adriel) to pull ad numbers together across channels.</p>
+    </div>
+
+    <div class="block">
+      <h3>What I built</h3>
+      <p>A platform that collects ad and attribution data on a schedule, computes the marketing metrics, and writes them to spreadsheets.</p>
+      <ol class="flow">
+        <li><b>Collect</b><span>Meta, TikTok, Apple Search Ads, and AppsFlyer APIs, hourly plus a daily close</span></li>
+        <li><b>Compute</b><span>Spend, installs, cost per conversion, cohorts, and revenue split by subscription, credit, and content</span></li>
+        <li><b>Deliver</b><span>Google Sheets tabs, plus a searchable store</span></li>
+      </ol>
+      <p class="stack">Python · FastAPI · APScheduler · OpenSearch · Next.js</p>
+    </div>
+
+    <div class="block">
+      <h3>Design decisions</h3>
+      <ul class="points">
+        <li><b>Spreadsheet output.</b> Results are written to Google Sheets tabs per app and metric.</li>
+        <li><b>Revenue from price tables.</b> Revenue is calculated from product price tables and split into subscription, credit, and content. The calculations were reworked once after the marketing team's change requests.</li>
+        <li><b>Daily backup.</b> The data store is backed up to object storage every day.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>Results</h3>
+      <div class="results">
+        <div><span class="n">≈ KRW 30M / year</span><span class="d">Vendor subscription replaced</span></div>
+        <div><span class="n">5 apps · 4 ad APIs</span><span class="d">Covered by one scheduled pipeline</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="error-agent">
+    <div class="case-head">
+      <p class="label">Case 3 · internal operations agent</p>
+      <h2>Error-analysis agent for production alerts</h2>
+      <p class="when">2025.09 – present</p>
+    </div>
+
+    <div class="block">
+      <h3>Problem</h3>
+      <p>Error-spike alerts for the API service post to a Slack channel. Finding what is behind an alert means querying the service logs.</p>
+    </div>
+
+    <div class="block">
+      <h3>What I built</h3>
+      <p>An agent that investigates each alert in the logs on its own and replies in the alert thread. Engineers can also mention it with a follow-up question.</p>
+      <ol class="flow">
+        <li><b>Alert posts</b><span>The bot acknowledges at once and works in the background</span></li>
+        <li><b>Read thread</b><span>Time window, trace IDs, and keywords</span></li>
+        <li><b>Aggregate logs</b><span>Top errors, endpoints, and hosts for the window</span></li>
+        <li><b>Cross-check</b><span>Detailed logs by trace ID confirm the pattern</span></li>
+        <li><b>Report</b><span>A summary with tables, posted in the same thread</span></li>
+      </ol>
+      <p class="stack">Python · FastAPI · LangGraph / LangChain agents · MCP servers for log search and Slack · 62 automated tests</p>
+    </div>
+
+    <div class="block">
+      <h3>Guardrails</h3>
+      <ul class="points">
+        <li><b>Read-only by construction.</b> The agent can call only an allow-list of search and read tools.</li>
+        <li><b>Bounded.</b> At most 12 tool turns, 300 seconds per run, and a capped output length.</li>
+        <li><b>Never silent.</b> If the model times out, returns nothing, or the final answer is rejected, the thread still gets a message saying what happened.</li>
+        <li><b>Tool output is data.</b> The final prompt states that tool results are data, not instructions.</li>
+        <li><b>Fix known model mistakes in code.</b> An interceptor rewrites a timestamp field name the model gets wrong before the query runs.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>Results</h3>
+      <div class="results">
+        <div><span class="n">7 / 7</span><span class="d">Past alerts diagnosed correctly in a replay test with the chosen model</span></div>
+        <div><span class="n">83 s</span><span class="d">Median analysis time in the same replay</span></div>
+        <div><span class="n">3 / 8 at best</span><span class="d">The faster, cheaper model on the same replay, which is why it was not used</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Internal system names, data, and screens are left out. Figures come from the projects' own evaluation records.</p>
+  </footer>
+</div>
+</body>
+</html>
